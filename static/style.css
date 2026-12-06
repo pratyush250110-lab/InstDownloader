@@ -1,0 +1,13 @@
+:root{color-scheme:dark;font-family:Inter,Segoe UI,Arial,sans-serif;background:#0b1020;color:#eef2ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#1d2c4b 0,transparent 45%),#0b1020;min-height:100vh}
+.wrap{max-width:850px;margin:48px auto;padding:0 20px}header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#76e3bd,#48a7ff);display:grid;place-items:center;color:#071321;font-weight:900;font-size:25px}
+h1{margin:0;font-size:25px}header p{margin:4px 0 0;color:#9ba9c4}.pill{margin-left:auto;font-size:11px;letter-spacing:1px;color:#83e5bd;border:1px solid #285c50;border-radius:30px;padding:8px 11px}
+.panel{background:#121b2e;border:1px solid #26334c;border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 12px 35px #0003}
+h2{font-size:17px;margin:0 0 20px}label{display:block;color:#c5d0e4;font-size:13px;margin:15px 0 8px}
+input{width:100%;background:#0b1324;border:1px solid #33415c;border-radius:10px;padding:13px;color:#fff;outline:none}input:focus{border-color:#67bce9}
+.folder{display:flex;gap:9px}.folder input{flex:1}.required{color:#ffcb75;font-size:11px;margin-left:6px}
+button{border:0;border-radius:10px;padding:12px 17px;font-weight:700;cursor:pointer}.primary{width:100%;margin-top:16px;background:linear-gradient(90deg,#66dfb1,#68b8f1);color:#071321}.secondary{background:#263751;color:#e7f1ff}.primary:disabled{opacity:.5;cursor:not-allowed}
+#message{font-size:13px;min-height:16px;color:#ffcb75;margin:12px 0 0}.section-head{display:flex;justify-content:space-between;align-items:center}.section-head h2{margin:0}#summary{color:#91a2bf;font-size:12px}
+.task{border-top:1px solid #26334c;padding:17px 0}.task:first-child{margin-top:14px}.task-top{display:flex;justify-content:space-between;gap:12px;font-size:13px}.filename{overflow-wrap:anywhere;font-weight:650}.muted{color:#93a2bc;font-size:12px;margin-top:6px}.bar{height:7px;background:#26334c;border-radius:9px;overflow:hidden;margin:11px 0}.bar span{display:block;height:100%;background:linear-gradient(90deg,#63d9b0,#68b8f1)}
+.actions{display:flex;gap:8px;margin-top:9px}.actions button{font-size:11px;padding:7px 10px;background:#263751;color:#eaf2ff}.empty{color:#8d9bb4;font-size:13px}footer{text-align:center;color:#7888a4;font-size:12px;padding:12px}
