@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.spec
+build/
+dist/
+*.log
+aria2c.exe
