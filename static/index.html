@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SafeTorrent</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="wrap">
+<header><div class="logo">S</div><div><h1>SafeTorrent</h1><p>Simple. Local. No ads.</p></div><span class="pill">● LOCAL ENGINE</span></header>
+<section class="panel"><h2>New download</h2>
+<label for="uri">Magnet link or download URL</label><input id="uri" placeholder="magnet:?xt=urn:btih:… or https://example.com/file.torrent">
+<label for="folder">Save to folder <b class="required">Required</b></label>
+<div class="folder"><input id="folder" placeholder="Choose where the download should be saved" readonly><button id="browse" class="secondary">Browse</button></div>
+<button id="start" class="primary">Start download</button><p id="message" role="status"></p></section>
+<section class="panel"><div class="section-head"><h2>Downloads</h2><span id="summary">Connecting…</span></div><div id="tasks"><p class="empty">Your downloads will appear here.</p></div></section>
+<footer>Downloads stay on this PC. Only download content you have permission to access.</footer>
+</main><script src="/app.js"></script></body></html>
