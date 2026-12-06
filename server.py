@@ -4,6 +4,7 @@ import secrets
 import subprocess
 import sys
 import threading
+import tempfile
 import time
 import urllib.request
 import webbrowser
@@ -15,6 +16,7 @@ RPC_PORT = 16800
 WEB_PORT = 8765
 TOKEN = secrets.token_hex(32)
 proc = None
+engine_log = None
 
 def app_path(relative):
     base = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -36,7 +38,7 @@ def rpc(method, params=None):
     return data.get("result")
 
 def start_engine():
-    global proc
+    global proc, engine_log
     executable = aria_path()
     if not executable:
         raise RuntimeError("aria2c.exe is missing. Use the packaged Windows build.")
@@ -46,17 +48,21 @@ def start_engine():
             "--max-connection-per-server=16", "--split=16", "--min-split-size=1M",
             "--bt-max-peers=128", "--enable-dht=true", "--enable-peer-exchange=true",
             "--seed-ratio=0.0", "--summary-interval=0", "--console-log-level=warn"]
-    proc = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    engine_log = tempfile.TemporaryFile(mode="w+t", encoding="utf-8")
+    proc = subprocess.Popen(args, stdout=engine_log, stderr=engine_log,
                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     for _ in range(50):
         if proc.poll() is not None:
-            raise RuntimeError("aria2 stopped during startup. Check whether port 16800 is in use.")
+            engine_log.seek(0)
+            detail = engine_log.read().strip()
+            reason = detail[-1800:] if detail else "aria2 exited without writing an error message."
+            raise RuntimeError("aria2 exited during startup. Actual error: " + reason)
         try:
             rpc("aria2.getVersion")
             return
         except Exception:
             time.sleep(0.2)
-    raise RuntimeError("aria2 did not respond. Local port 16800 may already be in use.")
+    raise RuntimeError("aria2 did not respond within 10 seconds. Check the bundled aria2 executable and local RPC port 16800.")
 
 def choose_folder():
     import tkinter as tk
